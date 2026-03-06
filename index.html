@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camping Can Roig</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@fullcalendar/core@5.10.1/main.min.js"></script>
+    <link href="https://unpkg.com/@fullcalendar/core@5.10.1/main.min.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <h1>Welcome to Camping Can Roig</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#reservations">Reservations</a></li>
+                <li><a href="#calendar">Availability Calendar</a></li>
+                <li><a href="#map">Accommodation Map</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="reservations">
+            <h2>Make a Reservation</h2>
+            <form id="reservation-form">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="dates">Select Dates:</label>
+                <input type="text" id="dates" name="dates" placeholder="YYYY-MM-DD to YYYY-MM-DD" required>
+                <button type="submit">Reserve</button>
+            </form>
+            <div id="reservation-result"></div>
+        </section>
+        <section id="calendar">
+            <h2>Availability Calendar</h2>
+            <div id="calendar-container"></div>
+        </section>
+        <section id="map">
+            <h2>Accommodation Map</h2>
+            <div id="map-container">
+                <img src="map.png" alt="Camping Map" usemap="#campingmap">
+                <map name="campingmap">
+                    <area shape="rect" coords="34,44,270,350" href="#" alt="Tent 1" title="Tent 1">
+                    <area shape="rect" coords="290,172,333,250" href="#" alt="Tent 2" title="Tent 2">
+                </map>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Camping Can Roig. All Rights Reserved.</p>
+    </footer>
+    <script>
+        $(document).ready(function() {
+            $('#calendar-container').fullCalendar({
+                // Configuration and Google Sheets integration logic to populate calendar
+            });
+
+            $('#reservation-form').on('submit', function(event) {
+                event.preventDefault();
+                // Logic to submit reservation and update availability from Google Sheets
+                $('#reservation-result').html('<p>Reservation submitted!</p>');
+            });
+        });
+    </script>
+</body>
+</html>
